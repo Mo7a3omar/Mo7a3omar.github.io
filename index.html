@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Hassanain</title>
+<meta name="description" content="Mohamed Hassanain, LLM engineer building Arabic speech and language AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site for recruiters, confident and exact
+   IDEA a speech-lab analysis print: the work of someone who turns Arabic voices into signals
+   PICTURE a live spectrogram band, full bleed, that reacts to the pointer like an analysis cursor
+   COLOUR near-black ground with one signal accent per theme (green, blue, pink, ember) plus a light paper theme
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT name across the top, spectrogram band beneath with figures in one ruled row; phone stacks name, band, figures */
+:root,[data-skin=signal]{color-scheme:dark;--bg:#050a07;--mist:#0c1611;--line:#1c3024;--ink:#e8f3ec;--soft:#97ac9f;--sig:#2ee88f;--sigink:#5cf0a8;--band:#071b11;--bandink:#e8f3ec;--on:#02130a}
+[data-skin=midnight]{color-scheme:dark;--bg:#05070f;--mist:#0d1222;--line:#1f2944;--ink:#e6ebff;--soft:#9aa5c8;--sig:#5b8cff;--sigink:#8eafff;--band:#0a1330;--bandink:#e6ebff;--on:#030817}
+[data-skin=aurora]{color-scheme:dark;--bg:#0a0610;--mist:#160e1f;--line:#2e1f3d;--ink:#f4ebf8;--soft:#b6a4c2;--sig:#ff5aa8;--sigink:#ff8cc2;--band:#1d0b24;--bandink:#f4ebf8;--on:#1a0410}
+[data-skin=ember]{color-scheme:dark;--bg:#0c0705;--mist:#1a100b;--line:#35231a;--ink:#f8ede7;--soft:#c2a99c;--sig:#ff7043;--sigink:#ff9a78;--band:#200e07;--bandink:#f8ede7;--on:#1c0700}
+[data-skin=paper]{color-scheme:light;--bg:#ffffff;--mist:#eef7f2;--line:#d5e3dc;--ink:#0b0b10;--soft:#4a5250;--sig:#00a862;--sigink:#007a47;--band:#00a862;--bandink:#03180e;--on:#03180e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background-color .4s,color .4s;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;font-weight:500;line-height:1.25}
+p{margin:0 0 1em}
+a{color:var(--sigink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:20}
+.skip:focus{left:16px}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sig);color:var(--on);font-style:normal;font-size:14px}
+nav.top ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav.top ul a{display:block;padding:10px 10px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:8px;white-space:nowrap}
+nav.top ul a:hover{background:var(--mist)}
+.hero{padding-top:clamp(36px,6vw,88px);padding-bottom:28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.photo{position:relative;margin:0;justify-self:end;width:100%;max-width:400px}
+.photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--sig);border-radius:18px}
+.photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.roles li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--mist);border:1px solid var(--line);white-space:nowrap}
+.hero h1{font-size:clamp(48px,8.4vw,112px);line-height:.95}
+.role{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:18px 0 0;color:var(--soft)}
+.role b{color:var(--ink);font-weight:500}
+.intro{font-size:17px;max-width:52ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--mist)}
+.btn.solid{background:var(--sig);color:var(--on);border-color:var(--sig)}
+.btn.solid:hover{background:var(--sigink);border-color:var(--sigink)}
+.btn{position:relative;overflow:hidden;transition:transform .18s,box-shadow .25s,background-color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -10px var(--sig);border-color:var(--sig)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn svg{width:18px;height:18px;flex:none}
+.spec{background:var(--band);color:var(--bandink)}
+.specfig{position:relative;height:clamp(220px,30vw,340px);cursor:crosshair}
+.specfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.readout{z-index:1;position:absolute;top:14px;right:max(5vw,16px);font:500 14px "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--band) 75%,black);color:#fff;padding:6px 10px;border-radius:6px;font-variant-numeric:tabular-nums;pointer-events:none}
+.speclab{position:absolute;left:max(5vw,16px);bottom:14px;font:500 14px "Space Grotesk",sans-serif;color:#fff;background:color-mix(in srgb,var(--band) 75%,black);padding:6px 10px;border-radius:6px;pointer-events:none;max-width:calc(100% - 32px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.figs div{padding:18px max(2vw,16px) 22px;border-right:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:700 clamp(30px,3.4vw,44px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.lede{font-size:18px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 0;font-size:15px}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0}
+.mist{background:var(--mist)}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font:500 15px "Space Grotesk",sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.when b{display:block;color:var(--ink);font-size:17px}
+.job h3 span{color:var(--soft);font-weight:500}
+.job ul{margin:10px 0 0;padding-left:1.1em}
+.job li{margin-bottom:6px}
+.where{font-size:14px;color:var(--soft);margin-top:4px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.head p{max-width:52ch;margin:0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--sig);color:var(--on);border-color:var(--sig)}
+.chip{transition:background-color .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.96)}
+.chip small{opacity:.7;margin-left:4px}
+.search{flex:1 1 220px;max-width:340px;margin-left:auto;position:relative}
+.search input{width:100%;min-height:44px;padding:10px 14px;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.card:hover{border-color:var(--sig)}
+.card.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:color-mix(in srgb,var(--sig) 12%,var(--bg));border-color:var(--sig)}
+.kind{font-size:14px;color:var(--soft);margin-bottom:6px}
+.card h3{margin-bottom:8px}
+.card-sum{color:var(--soft);font-size:15px}
+.metric{font:700 30px/1 "Space Grotesk",sans-serif;color:var(--sigink);margin:4px 0 10px}
+.card.lead .metric{color:var(--sigink);font-size:clamp(40px,5vw,64px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.tag{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.card details{margin-top:10px;font-size:15px}
+.card summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.card details ul{margin:8px 0 0;padding-left:1.1em}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:600;font-size:15px}
+.empty{grid-column:1/-1;padding:40px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;color:var(--soft)}
+.more{margin-top:28px;font-size:15px;color:var(--soft)}
+.more a{white-space:nowrap}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.askbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.askbox form{display:flex;gap:8px;flex-wrap:wrap}
+.askbox input{flex:1 1 200px;min-height:48px;padding:10px 14px;font:16px Inter,sans-serif;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.presets button{min-height:36px;font:14px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--mist);color:var(--ink);cursor:pointer}
+.hits{list-style:none;margin:16px 0 0;padding:0}
+.hits li{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.hits b{display:block;font-weight:600}
+.hits small{color:var(--soft);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--mist);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sig);border-radius:4px}
+.score{font:500 14px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;text-align:right;margin-bottom:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0}
+.steps li{padding:10px 0 10px 40px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sig);color:var(--on);font:700 14px/26px "Space Grotesk",sans-serif;text-align:center}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.paper{border-top:4px solid var(--sig);padding-top:16px}
+.paper .when{display:block;margin-bottom:8px}
+.paper .metric{font-size:26px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 32px}
+.skills h3{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{font-size:14px;padding:4px 10px;background:var(--mist);border-radius:6px}
+.certs{list-style:none;margin:0;padding:0;columns:2 300px;column-gap:40px}
+.certs li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.certs span{color:var(--soft);white-space:nowrap}
+.contact{background:var(--band);color:var(--bandink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,64px)}
+.contact p{font-size:18px;max-width:42ch;margin-top:16px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}
+.clist a{color:var(--bandink);font-weight:600;overflow-wrap:anywhere}
+.clist small{display:block;font-size:14px;opacity:.85}
+.copy{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--bandink);background:transparent;color:var(--bandink);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:color-mix(in srgb,var(--bandink) 12%,transparent)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sig);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+nav.top ul a.on{color:var(--sigink);background:var(--mist)}
+nav.top .wrap{position:relative}
+.themebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.themebtn:hover{border-color:var(--sig)}
+.sw{width:18px;height:18px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px var(--mist),0 0 0 4px var(--line);flex:none}
+.tpanel{position:absolute;right:max(5vw,16px);top:calc(100% + 6px);background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;min-width:230px;box-shadow:0 18px 40px -16px #000;z-index:12}
+.tpanel[hidden]{display:none}
+.tpanel button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.tpanel button:hover,.tpanel button[aria-checked=true]{background:var(--bg)}
+.tpanel button[aria-checked=true]::after{content:"✓";margin-left:auto;color:var(--sigink)}
+.tpanel i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px #ffffff40}
+.tpanel small{display:block;color:var(--soft);font-size:13px}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-25vmax;top:-35vmax;background:radial-gradient(circle,color-mix(in srgb,var(--sig) 20%,transparent),transparent 60%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+.hero .wrap{position:relative}
+@keyframes drift{to{transform:translate(-12vmax,10vmax)}}
+.hero h1 .ch{display:inline-block;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes rise{from{opacity:0;transform:translateY(.4em)}}
+.hero h1 .accent{color:var(--sig)}
+.card{animation:pop .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms);transition:border-color .2s,transform .25s,box-shadow .25s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px var(--sig)}
+.voice{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px max(5vw,16px);border-top:1px solid color-mix(in srgb,var(--bandink) 25%,transparent)}
+.voice .btn.solid{background:var(--sig);color:var(--on);border-color:var(--sig)}
+[data-skin=paper] .voice .btn.solid{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.emos{display:flex;flex-wrap:wrap;gap:6px}
+.emos button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bandink) 35%,transparent);background:transparent;color:var(--bandink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background-color .2s}
+.emos button[aria-pressed=true]{background:var(--bandink);color:var(--band)}
+.cues{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto;font:500 14px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.cues>span{display:grid;gap:4px;min-width:7.5em}
+.cues i{display:block;height:5px;border-radius:3px;background:color-mix(in srgb,var(--bandink) 20%,transparent);overflow:hidden}
+.cues i b{display:block;height:100%;width:50%;background:var(--sig);transition:width .5s}
+[data-skin=paper] .cues i b{background:var(--bandink)}
+.vnote{flex-basis:100%;font-size:13px;opacity:.85;margin:0}
+.fab{overflow:hidden;position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:999px;border:0;background:var(--sig);color:var(--on);font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px var(--sig);transition:transform .2s}
+.fab:hover{transform:translateY(-3px)}
+.fab kbd{font:600 12px Inter,sans-serif;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--on) 15%,transparent)}
+dialog.pal{width:min(560px,calc(100vw - 32px));max-height:min(70vh,560px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--mist);color:var(--ink);box-shadow:0 30px 80px -20px #000}
+dialog.pal::backdrop{background:#000a}
+dialog.pal[open]{animation:pop .25s ease-out}
+.pal input{width:100%;min-height:56px;padding:14px 18px;font:16px Inter,sans-serif;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink)}
+.pal input:focus{outline:none;border-bottom-color:var(--sig)}
+.pal ul{list-style:none;margin:0;padding:8px;overflow:auto;max-height:calc(min(70vh,560px) - 60px)}
+.pal li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.pal li small{color:var(--soft);font-size:13px;white-space:nowrap}
+.pal li[aria-selected=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--sig)}
+.pal .none{color:var(--soft);cursor:default}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font:600 14px Inter,sans-serif;z-index:40;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.fab span,.fab kbd{display:none}.fab{padding:10px 16px}.cues{margin-left:0}.tpanel{left:16px;right:16px}.themebtn{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}.card.lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.two,.ask,.contact .wrap{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}}
+@media(max-width:600px){.photo{justify-self:start;max-width:260px}nav.top ul{width:100%}.job{grid-template-columns:minmax(0,1fr);gap:6px}.when b{display:inline;margin-right:8px}.figs div{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}.readout{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+<script>try{document.documentElement.dataset.skin=localStorage.getItem('mh-skin')||'signal'}catch(e){document.documentElement.dataset.skin='signal'}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true">MH</i>Mohamed Hassanain</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="themebtn" type="button" id="themebtn" aria-haspopup="true" aria-expanded="false" aria-controls="tpanel"><span class="sw" aria-hidden="true"></span>Theme</button>
+    <div class="tpanel" id="tpanel" role="radiogroup" aria-label="Colour theme" hidden></div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Mohamed Hassanain"><span class="nm" aria-hidden="true">Mohamed</span><br><span class="nm" aria-hidden="true">Hassanain</span><span class="accent" aria-hidden="true">.</span></h1>
+      <p class="role"><b>AI &amp; LLM Engineer</b> · data scientist · researcher, building Arabic speech and language AI</p>
+    </div>
+    <div>
+      <p class="intro">I build AI that listens and talks back: speech pipelines, RAG assistants, fine-tuned models and the data systems behind them, with a focus on Arabic dialects that most tools still ignore. Most recently, I shipped the audio pipeline for VisoLearn-2 at Compumacy.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See my work</a>
+        <button class="btn" type="button" data-act="voice"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Hear a voice demo</button>
+        <a class="btn" href="#research">Read my papers</a>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-hassanain-4b9929198/" rel="noopener">LinkedIn<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn" href="https://github.com/Mo7a3omar" rel="noopener">GitHub<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn" href="https://huggingface.co/Mohaaaa" rel="noopener">Hugging Face<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn" href="https://www.kaggle.com/mohammedhassanain" rel="noopener">Kaggle<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+      </div>
+</header>
+
+<section class="spec" aria-label="Highlights">
+  <div class="specfig" id="specfig">
+    <canvas id="spec" aria-hidden="true"></canvas>
+    <div class="readout" id="readout">move over the signal</div>
+    <div class="speclab" id="speclab">Spectrogram of a spoken Arabic phrase, drawn live</div>
+  </div>
+  <div class="voice" id="voice">
+    <button class="btn solid" type="button" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play voice sample</span></button>
+    <div class="emos" role="group" aria-label="Emotion">
+      <button type="button" data-e="neutral" aria-pressed="true">Neutral</button><button type="button" data-e="happy" aria-pressed="false">Happy</button><button type="button" data-e="angry" aria-pressed="false">Angry</button><button type="button" data-e="sad" aria-pressed="false">Sad</button>
+    </div>
+    <div class="cues"><span>Pitch <b id="cp">150 Hz</b><i><b id="bp"></b></i></span><span>Tempo <b id="ct">3.0 syl/s</b><i><b id="bt"></b></i></span><span>Energy <b id="ce">medium</b><i><b id="be"></b></i></span></div>
+    <p class="vnote">Synthesised vowel sounds, not a recording. Pick an emotion to hear how pitch, tempo and energy change: these are the cues my speech emotion models learn from.</p>
+  </div>
+  <div class="figs wrap">
+    <div><b data-n="93.81" data-d="2" data-s="%">93.81%</b><span>accuracy, Arabic speech disorder detection (FlowencyAI)</span></div>
+    <div><b data-n="2584" data-d="0">2,584</b><span>clinical audio clips labelled by hand for a new dataset</span></div>
+    <div><b data-n="96.8" data-d="1" data-s="%">96.8%</b><span>skin cancer detection accuracy, published in Neural Computing and Applications</span></div>
+    <div><b>5 roles</b><span>in AI engineering since June 2024</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About me</h2>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Cairo, Egypt (remote or hybrid)</dd>
+        <dt>Degree</dt><dd>BSc Computer Science &amp; IT, AI and Data Science, E-JUST, 2025</dd>
+        <dt>CGPA</dt><dd>3.34 / 4.00</dd>
+        <dt>Work mode</dt><dd>Remote, hybrid or on-site in Cairo</dd>
+      </dl>
+      <h3 style="margin:26px 0 10px;font-size:17px">Roles I'm open to</h3>
+      <ul class="roles">
+        <li>AI / ML Engineer</li><li>LLM Engineer</li><li>NLP Engineer</li><li>Speech AI Engineer</li><li>Generative AI Engineer</li><li>Data Scientist</li><li>Data Analyst</li><li>Data Engineer</li><li>AI Research Engineer</li><li>Research Assistant</li>
+      </ul>
+    </div>
+    <div>
+      <p class="lede">I graduated from the Egypt-Japan University of Science and Technology in 2025 and have been building production AI since my second internship. My graduation project, FlowencyAI, detects five Arabic speech disorders and plans therapy with RAG, because Arabic speakers had almost no digital speech therapy tools.</p>
+      <p>Most of my work sits where audio meets language models: speech emotion recognition, ASR and TTS pipelines, talking avatars, and retrieval-augmented assistants. I care about taking models past the notebook, which is why my role at Compumacy covered test suites, compliance (HIPAA/FERPA) and deployment on Hugging Face and AWS.</p>
+      <p>Outside client work I publish research, taught hands-on AI workshops at the E-JUST AI Club, and represented Palestine at EJUST MUN'22.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p>From a career-assessment internship to leading production deployment of a clinical-grade learning platform.</p></div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><p>Filter by area or search by tool. Projects with public code or a live Hugging Face demo link straight to it.</p></div>
+    <div class="tools" role="group" aria-label="Filter projects" id="chips"></div>
+    <div class="tools"><label class="search"><span class="skip">Search projects</span><input id="q" type="search" placeholder="Search, e.g. Gemini, FAISS, Arabic" autocomplete="off"></label></div>
+    <p id="count" class="more" aria-live="polite" style="margin:0 0 14px"></p>
+    <div class="grid" id="grid"></div>
+    <p class="more">Earlier work on GitHub: <a href="https://github.com/Mo7a3omar/Arabic-Image-Captioning-">Arabic image captioning</a>, <a href="https://github.com/Mo7a3omar/Object_Detection_Measurement">object measurement</a>, <a href="https://github.com/Mo7a3omar/-Email-Spam-Classification">spam classification</a>, <a href="https://github.com/Mo7a3omar/Simple-Cool-Compiler">a small compiler</a>, <a href="https://github.com/Mo7a3omar/XO-Solver---Search-Techniques">tic-tac-toe search</a>, <a href="https://github.com/Mo7a3omar/Sudoku-Solver">Sudoku solver</a> and <a href="https://github.com/Mo7a3omar?tab=repositories">more</a>.</p>
+  </div>
+</section>
+
+<section class="band mist" id="ask">
+  <div class="wrap ask">
+    <div>
+      <h2>Ask my portfolio</h2>
+      <p style="margin-top:14px">A tiny retrieval demo, the first step of every RAG system I build. Your question becomes a TF-IDF vector and is ranked against each project by cosine similarity, right in your browser.</p>
+      <ol class="steps">
+        <li>Tokenise the question and drop stop words</li>
+        <li>Weight terms by how rare they are across projects</li>
+        <li>Score every project and return the top three</li>
+      </ol>
+    </div>
+    <div class="askbox">
+      <form id="askf"><label for="askq" class="skip">Question</label><input id="askq" placeholder="Which projects use speech recognition?" autocomplete="off"><button class="btn solid" type="submit">Retrieve</button></form>
+      <div class="presets" id="presets"></div>
+      <ul class="hits" id="hits" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="head"><h2>Research</h2><p>Two published papers, in Neural Computing and Applications and at JAC-ECC 2024, plus two manuscripts in progress.</p></div>
+    <div class="papers">
+      <article class="paper"><span class="when">December 2024 · Published, JAC-ECC 2024</span><h3>Enhancing Arabic Speech Emotion Recognition with Deep Learning</h3><p class="metric">93% accuracy</p><p class="card-sum">Parallel CNN-Attention-LSTM, CNN-Transformer, Wav2Vec2.0 and HuBERT on Egyptian-dialect datasets (EYASE, BAVED, EAED), beating existing benchmarks. <a href="https://www.kaggle.com/mohammedhassanain/datasets">EYASE on Kaggle</a> · <a href="https://huggingface.co/Mohaaaa/wav2vec2-base-finetuned-EYASE">Wav2Vec2 fine-tuned on EYASE</a> · <a href="https://huggingface.co/Mohaaaa/facebook-wav2vec2-large-robust-ft-libri-960h-EYASE">large robust variant</a></p></article>
+      <article class="paper"><span class="when">May 2026 · Published, Neural Computing and Applications (vol. 38)</span><h3>CGANCNN-LASSO: hybrid intelligent approach for improving skin cancer detection from limited and imbalanced data</h3><p class="metric">96.8% accuracy · AUC 0.95</p><p class="card-sum">A conditional GAN generates synthetic lesions to fix class imbalance; CNN residual features, engineered features and patient clinical data are combined with LASSO feature selection, beating traditional methods on underrepresented lesion types. First author, with A. Sleem, M. Samy and A. M. Anter. <a href="https://doi.org/10.1007/s00521-026-12077-0" rel="noopener">Read the paper (Springer)</a></p></article>
+      <article class="paper"><span class="when">Submitted · Neurocomputing</span><h3>A survey of Kolmogorov-Arnold Networks for time-series forecasting</h3><p class="metric">4 KAN variants</p><p class="card-sum">Co-authored survey comparing vanilla KAN, TKAN, TKAT and sigKAN against MLPs and transformers on interpretability and efficiency.</p></article>
+      <article class="paper"><span class="when">In progress · co-first author</span><h3>Beyond sleep stage: what pre-awakening EEG does and does not tell us about dreams</h3><p class="metric">1,313 awakenings · 214 people</p><p class="card-sum">A rigorous benchmark on seven sets of the DREAM database with person-held-out splits, sleep-stage baselines and full controls. Pre-awakening EEG carries only a weak dream-recall signal beyond sleep stage, and content decoding stays at control level. With M. Asal and A. Anter.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>Tools I have used in shipped or published work.</p></div>
+    <div class="skills" id="skillgrid"></div>
+    <h3 style="margin:44px 0 12px;font-size:22px">Certifications</h3>
+    <ul class="certs" id="certs"></ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something that listens.</h2>
+      <p>I'm open to AI, ML, LLM, data science, data analysis and research roles, remote or in Cairo. Email, phone or LinkedIn all reach me quickly.</p>
+    </div>
+    <ul class="clist">
+      <li><div><small>Email</small><a href="mailto:Mo7a3omar222004@gmail.com">Mo7a3omar222004@gmail.com</a></div><button class="copy" type="button" data-copy="Mo7a3omar222004@gmail.com">Copy</button></li>
+      <li><div><small>Phone</small><a href="tel:+201099469525">+20 109 946 9525</a></div><button class="copy" type="button" data-copy="+201099469525">Copy</button></li>
+      <li><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/mohamed-hassanain-4b9929198/" rel="noopener">in/mohamed-hassanain</a></div></li>
+      <li><div><small>GitHub</small><a href="https://github.com/Mo7a3omar" rel="noopener">github.com/Mo7a3omar</a></div></li>
+      <li><div><small>Hugging Face</small><a href="https://huggingface.co/Mohaaaa" rel="noopener">huggingface.co/Mohaaaa</a></div></li>
+      <li><div><small>Kaggle</small><a href="https://www.kaggle.com/mohammedhassanain" rel="noopener">kaggle.com/mohammedhassanain</a></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<button class="fab" type="button" id="fab" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Quick actions</span><kbd>Ctrl K</kbd></button>
+<dialog class="pal" id="pal" aria-label="Quick actions"><input id="palq" placeholder="Jump, copy, open or switch theme…" autocomplete="off" role="combobox" aria-controls="pallist" aria-expanded="true" aria-label="Search actions"><ul id="pallist" role="listbox"></ul></dialog>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap"><span>Mohamed Hassanain · Cairo, Egypt</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const GH='https://github.com/Mo7a3omar/';
+const jobs=[
+ {t:'LLM Engineer',c:'Compumacy',w:'Remote, Cairo',from:'Jun 2025',to:'Sep 2025',b:['Engineered the integrated audio pipeline for VisoLearn-2, an enterprise AI learning platform for autism support, enabling real-time speech processing and multimodal learning.','Built test suites and QA frameworks for production, supporting 99.97% platform uptime and clinical-grade reliability.','Led deployment to Hugging Face and AWS with HIPAA/FERPA-compliant security and scalable cloud architecture.']},
+ {t:'AI and Data Solutions Engineer',c:'OBM Education',w:'Hybrid, Cairo',from:'Sep 2024',to:'Apr 2025',b:['Developed LLM chatbot services and AI agents for the Taleb mobile app, personalising learning.','Built and managed a data warehouse for structured and semi-structured data, speeding up retrieval and reporting.','Worked with cross-functional teams to define data requirements and ship machine learning models.']},
+ {t:'AI Developer',c:'CodeX Solutions',w:'Hybrid, Cairo',from:'Oct 2024',to:'Feb 2025',b:['Led development of AI projects aligned with startup business goals.','Led cross-functional teams designing and deploying scalable AI solutions.','Evaluated new LLM architectures and MLOps frameworks to keep projects competitive.']},
+ {t:'AI Engineering Intern',c:'Electro-PI',w:'Hybrid, Cairo',from:'Aug 2024',to:'Oct 2024',b:['Built reasoning and autonomous systems with LLMs, LangChain and AI agents.','Integrated AI into existing systems through automation, improving user experience.']},
+ {t:'AI and Data Science Intern',c:'OBM Education',w:'Hybrid, Cairo',from:'Jun 2024',to:'Sep 2024',b:["Designed and built the MENA region's first AI-powered career assessment (25 questions).",'Refined the algorithm through data analysis and user research, lifting user satisfaction and engagement by 30%.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${j.from}</b>to ${j.to}</div><div><h3>${j.t} <span>· ${j.c}</span></h3><div class="where">${j.w}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+const cats={speech:'Speech & audio',llm:'LLM & RAG',avatar:'Avatars & voice',vision:'Vision',data:'Data & NLP'};
+const P=[
+ {n:'FlowencyAI',k:'Graduation project · Arabic speech therapy',c:['speech','llm'],m:'93.81% accuracy',lead:1,s:'A web app that detects five Arabic speech disorders (dysarthria, apraxia, stuttering, articulation, phonological) and coaches patients with RAG-generated therapy plans.',d:['Built a new Arabic dataset of 2,584 hand-labelled clinical audio clips, released publicly on Kaggle.','CNN-BiLSTM ensemble with SODA error analysis and Dynamic Time Warping for pronunciation comparison.','Therapy planning with Google Gemini and FAISS; noise reduction and segmentation pipeline; Streamlit interface.'],tg:['PyTorch','CNN-BiLSTM','DTW','Gemini','FAISS','Streamlit']},
+ {n:'VisoLearn-2 audio pipeline',k:'Compumacy · production',c:['speech'],m:'99.97% uptime',s:'Integrated real-time speech processing for an AI learning platform supporting autistic learners, deployed with HIPAA/FERPA safeguards.',d:['Real-time speech processing for multimodal lessons.','Test suites and QA for clinical-grade reliability.','Deployed on Hugging Face and AWS.'],tg:['Speech','AWS','Hugging Face','Testing']},
+ {n:'Multimodal Arabic Speech Emotion Recognition',k:'Deep learning',c:['speech','data'],m:'95% validation accuracy',s:'Fuses audio features with ASR transcripts to recognise emotion in Arabic speech on the ANAD dataset.',d:['MFCC and spectral features plus CamelBERT embeddings of Wav2Vec2-XLS-R transcripts.','Audio augmentation and 5-fold cross-validation.'],tg:['PyTorch','Librosa','Wav2Vec2','CamelBERT','BERT']},
+ {n:'OMANI Therapist Voice',k:'Research prototype',c:['speech','llm'],s:'A voice assistant that talks in Omani Arabic, with crisis detection and cultural adaptation, built as a research prototype rather than a clinical tool.',d:['Arabic speech-to-text, Gemini Pro/Flash dual-model responses and Arabic TTS.','Crisis detector, cultural validator, and load and performance test harnesses.'],tg:['Gemini','STT','TTS','Python'],g:'OMANI-Therapist-Voice'},
+ {n:'Taleb AI Career Assessment',k:'OBM Education · EdTech',c:['llm','data'],m:'+30% satisfaction',s:"The MENA region's first AI-powered career assessment, recommending careers from 25 questions inside the Taleb app.",d:['Machine learning recommendations from questionnaire answers.','Refined through user research and data analysis.'],tg:['Machine learning','Python','EdTech']},
+ {n:'Arabic Text-to-SQL',k:'Fine-tuning',c:['llm','data'],s:'Fine-tuned a T5 model to translate Arabic questions into SQL queries.',d:['Base model cssupport/t5-small-awesome-text-to-sql, trained on Ar-Spider.','Evaluated with exact-match accuracy and BLEU.'],tg:['T5','Hugging Face','PyTorch','SQL'],g:'Arabic-Text-to-SQL-using-Fine-tuned-T5'},
+ {n:'Egyptian News RAG Q&A',k:'RAG · bilingual',c:['llm'],s:'Answers Arabic and English questions from scraped Egyptian news articles.',d:['Scraper with BeautifulSoup and Requests.','LangChain, ChromaDB and Gemini 1.5 Pro; Streamlit app with rate limiting.'],tg:['LangChain','ChromaDB','Gemini','Streamlit'],g:'Egyptian-News-RAG-Q-A'},
+ {n:'Gym Assistant',k:'RAG CLI + vision',c:['llm','vision'],s:'A command-line fitness coach that answers questions with RAG, estimates calories from food photos and identifies gym machines.',d:['FAISS and Sentence Transformers retrieval with Gemini generation.','Vision model for calorie estimation and equipment recognition with usage instructions.'],tg:['FAISS','Sentence Transformers','Gemini','Vision'],g:'GYM_RAG'},
+ {n:'AI Style Transfer Studio',k:'Computer vision · web app',c:['vision'],s:'Restyles live camera photos as Anime, Ghibli, Fantasy, Cyberpunk or photorealistic art and shares them by QR code.',d:['DALL-E 3 and GPT-4 Vision for stylisation.','AWS S3 hosting, QR sharing, SSL and production error handling in Streamlit.'],tg:['DALL-E 3','GPT-4 Vision','AWS S3','Streamlit'],g:'ai-style-transfer'},
+ {n:'AI Einstein Science Buddy',k:'Interactive avatar',c:['avatar','llm'],s:'A streaming, lip-synced Einstein avatar that teaches children science in two languages.',d:['Flask app with Gemini, HeyGen streaming avatar and SpeechRecognition voice input.','FFmpeg audio pipeline and secure sessions.'],tg:['Flask','Gemini','HeyGen','FFmpeg'],g:'Einstein'},
+ {n:'Interactive Mona Lisa Avatar',k:'Avatar · TTS',c:['avatar','llm'],s:'Talk to an animated Mona Lisa that answers in character with a cloned voice.',d:['ElevenLabs voice cloning, HeyGen-style animation and Gemini persona responses.'],tg:['ElevenLabs','HeyGen','Gemini']},
+ {n:'Henrietta Lacks Chatbot',k:'Educational AI',c:['avatar','llm'],s:'A voice chatbot that embodies Henrietta Lacks to teach science history and ethics.',d:['Gemini persona responses; SpeechRecognition input and gTTS output in Streamlit.'],tg:['Gemini','gTTS','Streamlit'],g:'Henrietta-Lacks-Interactive-Chatbot'},
+ {n:'Sky Segmentation & Replacement',k:'Computer vision · Hugging Face Spaces',c:['vision'],s:'Two Gradio apps: one segments the sky in any photo, the other swaps it for a high-quality replacement sky.',d:['Sky Segmentation App finds sky regions and returns a mask.','Sky Replacement AI blends a new sky into the original image.'],tg:['Gradio','Segmentation','Hugging Face'],demo:'https://huggingface.co/spaces/Mohaaaa/Sky_Segmentation',demo2:['Sky Replacement Space','https://huggingface.co/spaces/Mohaaaa/Sky_Replace']},
+ {n:'OCR to SQL',k:'Digital transformation',c:['data','vision','llm'],s:'Turns images of documents into a clean SQL database: OCR, Gemini clean-up, then JSON, Excel and SQL.',d:['Extracts text with OCR and refines it with Gemini.','Structures results into JSON and Excel, then loads a SQL database.'],tg:['OCR','Gemini','SQL','Pandas'],g:'OCR_to_SQL'}
+];
+const chipsEl=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count');
+let cur='all';
+try{const s=localStorage.getItem('mh-cat');if(s&&(s==='all'||cats[s]))cur=s}catch(e){}
+const chipList=[['all','All']].concat(Object.entries(cats));
+const drawChips=()=>{chipsEl.innerHTML=chipList.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cur}">${l}<small>${k==='all'?P.length:P.filter(p=>p.c.includes(k)).length}</small></button>`).join('')};
+const card=p=>`<article class="card${p.lead?' lead':''}"><div><div class="kind">${p.k}</div><h3>${p.n}</h3>${p.m?`<p class="metric">${p.m}</p>`:''}<p class="card-sum">${p.s}</p></div><div style="display:flex;flex-direction:column"><details${p.lead?' open':''}><summary>How it works</summary><ul>${p.d.map(x=>`<li>${x}</li>`).join('')}</ul></details>${(p.g||p.demo)?`<div class="links">${p.demo?`<a href="${p.demo}" rel="noopener">Try the live demo ↗</a>`:''}${p.demo2?`<a href="${p.demo2[1]}" rel="noopener">${p.demo2[0]}</a>`:''}${p.g?`<a href="${GH+p.g}" rel="noopener">View code on GitHub ↗</a>`:''}</div>`:''}<div class="tags">${p.tg.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></article>`;
+const render=()=>{
+ const term=q.value.trim().toLowerCase();
+ const list=P.filter(p=>(cur==='all'||p.c.includes(cur))&&(!term||[p.n,p.k,p.s,p.d.join(' '),p.tg.join(' ')].join(' ').toLowerCase().includes(term)));
+ grid.innerHTML=list.length?list.map((p,i)=>card(p).replace('<article class="card','<article style="--i:'+i+'" class="card')).join(''):`<div class="empty">No projects match “${term.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}”. <button class="chip" type="button" id="clear">Clear filters</button></div>`;
+ count.textContent=`Showing ${list.length} of ${P.length} projects`;
+};
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('mh-cat',cur)}catch(e){}drawChips();render()});
+grid.addEventListener('click',e=>{if(e.target.id==='clear'){cur='all';q.value='';drawChips();render();q.focus()}});
+q.addEventListener('input',render);
+drawChips();render();
+
+/* retrieval demo */
+const stop=new Set('a an the and or of to in on for with by is are was which what who how do does i my me you your that this it from as at be can use used uses using project projects any about have has'.split(' '));
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g,' ').split(' ').filter(w=>w.length>1&&!stop.has(w)).map(w=>w.replace(/(ing|es|s)$/,''));
+const docs=P.map(p=>tok([p.n,p.n,p.k,p.s,p.d.join(' '),p.tg.join(' '),p.c.map(c=>cats[c]).join(' ')].join(' ')));
+const df={};docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+const idf=w=>Math.log((P.length+1)/((df[w]||0)+1))+1;
+const vec=ts=>{const v={};ts.forEach(w=>v[w]=(v[w]||0)+1);for(const w in v)v[w]*=idf(w);return v};
+const norm=v=>Math.sqrt(Object.values(v).reduce((a,x)=>a+x*x,0))||1;
+const dv=docs.map(vec),dn=dv.map(norm);
+const hits=document.getElementById('hits'),askq=document.getElementById('askq');
+const ask=text=>{
+ const qv=vec(tok(text)),qn=norm(qv);
+ const sc=dv.map((v,i)=>{let s=0;for(const w in qv)if(v[w])s+=qv[w]*v[w];return{i,s:s/(qn*dn[i])}}).sort((a,b)=>b.s-a.s).slice(0,3);
+ if(!text.trim()){hits.innerHTML='';return}
+ if(sc[0].s<=0){hits.innerHTML='<li><span>No project matches those words. Try a tool such as Gemini, FAISS or speech.</span></li>';return}
+ hits.innerHTML=sc.filter(x=>x.s>0).map(x=>{const p=P[x.i];return`<li><div><b>${p.n}</b><small>${p.k}</small></div><div><div class="score">${x.s.toFixed(2)}</div><div class="bar" role="img" aria-label="similarity ${x.s.toFixed(2)}"><i style="width:${Math.round(x.s*100)}%"></i></div></div></li>`}).join('');
+};
+const presets=['Which projects use speech recognition?','RAG with FAISS and Gemini','Fine-tuning transformers for Arabic','Talking avatars for education'];
+document.getElementById('presets').innerHTML=presets.map(p=>`<button type="button">${p}</button>`).join('');
+document.getElementById('presets').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){askq.value=e.target.textContent;ask(askq.value)}});
+document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();ask(askq.value)});
+askq.value=presets[0];ask(presets[0]);
+
+/* skills + certs */
+const skills=[
+ ['LLMs & agents',['RAG','AI agents','Prompt engineering','Fine-tuning (T5)','LangChain','Google Gemini','GPT models','BERT']],
+ ['Speech & audio',['ASR','TTS','Speech emotion recognition','Wav2Vec2','HuBERT','MFCC features','Librosa','FFmpeg','ElevenLabs']],
+ ['Deep learning',['PyTorch','TensorFlow','Keras','Hugging Face Transformers','CNN / LSTM','GANs & CGANs']],
+ ['NLP',['Text-to-SQL','Embeddings','CamelBERT','Sentence Transformers','Sentiment analysis','Entity recognition','PyArabic']],
+ ['Vision',['Image classification','OpenCV','MediaPipe','HOG / LBP / SIFT','GPT-4 Vision','DALL-E 3']],
+ ['Data & retrieval',['Python','SQL','Pandas','NumPy','Data warehousing','FAISS','ChromaDB','Matplotlib','Seaborn']],
+ ['Ship & deploy',['AWS','Hugging Face','Streamlit','Flask','Docker','Git','Vercel','Railway']]
+];
+document.getElementById('skillgrid').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const certs=[['HCIA-AI V3.5, Huawei','Sep 2024'],['Associate Data Scientist in Python, DataCamp','Aug 2024'],['LangChain with RAG, AI-Camp','Aug 2024'],['IBM AI Engineering Professional Certificate','Jun 2024'],['AWS Educate Introduction to Generative AI','Jun 2024'],['AWS Machine Learning Fundamentals, Udacity','Jun 2024'],['AI Programming with Python, Udacity','Aug 2023']];
+document.getElementById('certs').innerHTML=certs.map(([n,d])=>`<li>${n}<span>${d}</span></li>`).join('');
+
+/* shared */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const toastEl=document.getElementById('toast');let tt=0;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1800)};
+const copy=async(v,label)=>{try{await navigator.clipboard.writeText(v);toast(label+' copied')}catch(e){toast(v)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy,b.dataset.copy.includes('@')?'Email':'Phone number');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1800)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.fab');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+
+/* themes */
+const skins=[['signal','Signal','green on black','#2ee88f','#050a07'],['midnight','Midnight','electric blue on navy-black','#5b8cff','#05070f'],['aurora','Aurora','pink on deep plum','#ff5aa8','#0a0610'],['ember','Ember','warm orange on charcoal','#ff7043','#0c0705'],['paper','Paper','light, good for printing','#00a862','#ffffff']];
+const tb=document.getElementById('themebtn'),tp=document.getElementById('tpanel');
+tp.innerHTML=skins.map(([k,n,d,a,bg])=>`<button type="button" role="radio" data-k="${k}" aria-checked="false"><i style="background:linear-gradient(135deg,${bg} 50%,${a} 50%)"></i><span><b class="tn">${n}</b><small>${d}</small></span></button>`).join('');
+const setSkin=k=>{if(!skins.some(x=>x[0]===k))k='signal';root.dataset.skin=k;try{localStorage.setItem('mh-skin',k)}catch(e){}tp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)))};
+setSkin(root.dataset.skin||'signal');
+const closeTp=()=>{tp.hidden=true;tb.setAttribute('aria-expanded','false')};
+tb.addEventListener('click',()=>{const opening=tp.hidden;tp.hidden=!opening;tb.setAttribute('aria-expanded',String(opening));if(opening)tp.querySelector('[aria-checked=true]')?.focus()});
+tp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSkin(b.dataset.k);closeTp();tb.focus();toast(b.querySelector('.tn').textContent+' theme')});
+tp.addEventListener('keydown',e=>{const bs=[...tp.querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:bs.length-1)+bs.length)%bs.length].focus()}if(e.key==='Escape'){closeTp();tb.focus()}});
+document.addEventListener('click',e=>{if(!tp.hidden&&!e.target.closest('#tpanel,#themebtn'))closeTp()});
+const nextSkin=()=>{const i=skins.findIndex(x=>x[0]===root.dataset.skin);const k=skins[(i+1)%skins.length];setSkin(k[0]);toast(k[1]+' theme')};
+
+/* hero name, progress, active nav, counters */
+document.querySelectorAll('.hero h1 .nm').forEach((el,w)=>{el.innerHTML=[...el.textContent].map((c,i)=>`<span class="ch" style="--i:${i+w*7}">${c}</span>`).join('')});
+const prog=document.getElementById('prog');
+const onScroll=()=>{const h=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const navLinks=[...document.querySelectorAll('nav.top ul a')];
+const secObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+['about','experience','projects','ask','research','skills','contact'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el)});
+if(!reduce)document.querySelectorAll('.figs b[data-n]').forEach(b=>{const n=+b.dataset.n,d=+b.dataset.d,suf=b.dataset.s||'',st=performance.now();const step=t=>{const k=Math.min(1,(t-st)/1400),ez=1-(1-k)**3;b.textContent=(n*ez).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+/* voice + emotion demo */
+const EMO={neutral:{f0:150,v:.1,rate:3.0,gain:.55,e:'medium'},happy:{f0:235,v:.28,rate:4.2,gain:.75,e:'high'},angry:{f0:195,v:.18,rate:4.8,gain:1,e:'very high'},sad:{f0:115,v:.05,rate:2.0,gain:.32,e:'low'}};
+let emo='neutral',boost=0,playing=false,actx=null;
+const playBtn=document.getElementById('play'),lab=document.getElementById('speclab');
+const setCues=()=>{const P=EMO[emo];document.getElementById('cp').textContent=P.f0+' Hz';document.getElementById('ct').textContent=P.rate.toFixed(1)+' syl/s';document.getElementById('ce').textContent=P.e;document.getElementById('bp').style.width=Math.round((P.f0-90)/160*100)+'%';document.getElementById('bt').style.width=Math.round(P.rate/5*100)+'%';document.getElementById('be').style.width=Math.round(P.gain*100)+'%'};
+document.querySelector('.emos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;emo=b.dataset.e;document.querySelectorAll('.emos button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setCues();if(!playing)play()});
+setCues();
+const setPlay=on=>{playing=on;playBtn.querySelector('span').textContent=on?'Playing…':'Play voice sample';lab.textContent=on?`Synthesised ${emo} voice, drawn live`:'Spectrogram of a spoken Arabic phrase, drawn live';if(on)boost=1};
+const play=()=>{
+ if(playing)return;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.resume)actx.resume()}catch(err){toast('Audio is not available in this browser');return}
+ const P=EMO[emo],t=actx.currentTime+.05,syl=6,dur=1/P.rate;
+ const osc=actx.createOscillator();osc.type='sawtooth';
+ const g=actx.createGain();g.gain.value=0;
+ const comp=actx.createDynamicsCompressor(),master=actx.createGain();master.gain.value=2.2;
+ const vowels=[[730,1090,2440],[270,2290,3010],[300,870,2240],[530,1840,2480],[570,840,2410],[440,1020,2240]];
+ const fs=[0,1,2].map(()=>{const f=actx.createBiquadFilter();f.type='bandpass';f.Q.value=6;osc.connect(f);f.connect(g);return f});
+ g.connect(master);master.connect(comp);comp.connect(actx.destination);
+ for(let i=0;i<syl;i++){
+  const st=t+i*dur,vw=vowels[(i*5+emo.length)%vowels.length];
+  const pitch=P.f0*(1+P.v*Math.sin(i*1.7))*(emo==='sad'?1-i*.03:1);
+  osc.frequency.setValueAtTime(pitch,st);osc.frequency.linearRampToValueAtTime(pitch*(1+P.v*.5*(i%2?1:-1)),st+dur*.85);
+  fs.forEach((f,k)=>f.frequency.setTargetAtTime(vw[k],st,.02));
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(P.gain,st+dur*.15);g.gain.linearRampToValueAtTime(P.gain*.7,st+dur*.6);g.gain.linearRampToValueAtTime(0,st+dur*.92);
+ }
+ osc.onended=()=>{setPlay(false);try{comp.disconnect()}catch(err){}};
+ osc.start(t);osc.stop(t+syl*dur+.05);setPlay(true);
+};
+playBtn.addEventListener('click',play);
+const voiceAct=()=>{document.getElementById('specfig').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});play()};
+document.querySelectorAll('[data-act=voice]').forEach(b=>b.addEventListener('click',voiceAct));
+
+/* spectrogram */
+const cv=document.getElementById('spec'),fig=document.getElementById('specfig'),ro=document.getElementById('readout');
+const ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,last=0,off=0,mx=-1,raf=0;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const noise=Array.from({length:4096},rnd);
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+const hex=h=>{h=(h||'').trim().replace('#','');if(h.length!==6)return[46,232,143];return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const energy=x=>{const u=x/68;const syl=Math.max(0,Math.sin(u*Math.PI))**.6;const gap=((Math.floor(x/68)*7)%5===0)?.25:1;return syl*gap};
+const formants=x=>{const u=x*.021;return[.12+.05*Math.sin(u*1.3),.30+.09*Math.sin(u*.9+1),.52+.07*Math.sin(u*1.7+2),.74+.04*Math.sin(u*.6+3)]};
+const draw=ts=>{
+ if(!W)return;
+ const P=EMO[emo],dt=last?Math.min(80,ts-last):16;last=ts;
+ if(!reduce)off+=dt/28*(playing?P.rate/3:1);
+ boost=playing?1:Math.max(0,boost-dt/900);
+ const cs=getComputedStyle(root),paper=root.dataset.skin==='paper';
+ const bandC=hex(cs.getPropertyValue('--band')),spec=hex(cs.getPropertyValue(paper?'--bandink':'--sig')),hi=paper?spec:[255,255,255];
+ const gain=(.8+.4*(playing?P.gain:.55))*(1+.35*boost),hs=150/(playing?P.f0:150);
+ const col=4,rows=Math.ceil(H/4),o=Math.floor(off);
+ ctx.fillStyle=`rgb(${bandC})`;ctx.fillRect(0,0,W,H);
+ for(let c=0;c*col<W;c++){
+  const x=c+o,e=energy(x),f=formants(x);
+  for(let r=0;r<rows;r++){
+   const y=1-r/rows;let v=0;
+   for(let k=0;k<4;k++){const d=(y-f[k])/(.035+k*.01);v+=Math.exp(-d*d)*(1-k*.18)}
+   const harm=.5+.5*Math.cos(y*rows*.9*hs);
+   v=v*e*(.65+.35*harm)*gain+noise[(x*31+r*7)&4095]*.12*(y<.15?1.4:.6);
+   if(v<.07)continue;
+   v=Math.min(1,v);
+   const m=v<.75?v/.75:(v-.75)/.25,a=v<.75?bandC:spec,b=v<.75?spec:hi;
+   ctx.fillStyle=`rgb(${a.map((q,i)=>Math.round(q+(b[i]-q)*m))})`;
+   ctx.fillRect(c*col,r*4,col-.6,3.4);
+  }
+ }
+ if(mx>=0){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(mx,0,1.5,H)}
+ if(!reduce)raf=requestAnimationFrame(draw);
+};
+const redraw=()=>{if(reduce)draw(performance.now())};
+const fro=new ResizeObserver(()=>{size();redraw()});fro.observe(fig);
+new MutationObserver(redraw).observe(root,{attributes:true,attributeFilter:['data-skin']});
+fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect();mx=e.clientX-r.left;const fy=1-(e.clientY-r.top)/r.height;ro.textContent=`t ${(mx/W*2.4).toFixed(2)} s · ${(fy*8).toFixed(1)} kHz`;redraw()});
+fig.addEventListener('pointerleave',()=>{mx=-1;ro.textContent='move over the signal';redraw()});
+const io=new IntersectionObserver(es=>{for(const en of es){cancelAnimationFrame(raf);last=0;if(en.isIntersecting&&!reduce)raf=requestAnimationFrame(draw)}});io.observe(fig);
+size();redraw();
+
+/* quick actions */
+const L={li:'https://www.linkedin.com/in/mohamed-hassanain-4b9929198/',gh:'https://github.com/Mo7a3omar',hf:'https://huggingface.co/Mohaaaa',kg:'https://www.kaggle.com/mohammedhassanain',paper:'https://doi.org/10.1007/s00521-026-12077-0'};
+const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'});
+const openUrl=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const acts=[
+ ['Jump to projects','Go',go('projects')],['Jump to research papers','Go',go('research')],['Jump to experience','Go',go('experience')],['Jump to skills','Go',go('skills')],
+ ['Try "Ask my portfolio" (RAG demo)','Demo',()=>{go('ask')();setTimeout(()=>askq.focus({preventScroll:true}),500)}],
+ ['Play the voice and emotion demo','Demo',voiceAct],
+ ['Copy email address','Copy',()=>copy('Mo7a3omar222004@gmail.com','Email')],['Copy phone number','Copy',()=>copy('+201099469525','Phone number')],
+ ['Open GitHub','Link',openUrl(L.gh)],['Open Hugging Face','Link',openUrl(L.hf)],['Open Kaggle','Link',openUrl(L.kg)],['Open LinkedIn','Link',openUrl(L.li)],
+ ['Read the skin cancer paper (Springer)','Link',openUrl(L.paper)],
+ ['Next colour theme','Theme',nextSkin]
+].concat(skins.map(x=>['Theme: '+x[1],'Theme',()=>{setSkin(x[0]);toast(x[1]+' theme')}]));
+const pal=document.getElementById('pal'),palq=document.getElementById('palq'),pl=document.getElementById('pallist');
+let shown=[],sel=0;
+const drawPal=()=>{const t=palq.value.trim().toLowerCase();shown=acts.filter(a=>!t||(a[0]+' '+a[1]).toLowerCase().includes(t));sel=Math.min(sel,Math.max(0,shown.length-1));
+ pl.innerHTML=shown.length?shown.map((a,i)=>`<li role="option" id="po${i}" data-i="${i}" aria-selected="${i===sel}"><span>${a[0]}</span><small>${a[1]}</small></li>`).join(''):'<li class="none">Nothing matches. Try "copy", "theme" or "paper".</li>';
+ palq.setAttribute('aria-activedescendant',shown.length?'po'+sel:'');pl.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})};
+const openPal=()=>{if(pal.open)return;palq.value='';sel=0;drawPal();try{pal.showModal()}catch(err){pal.setAttribute('open','')}palq.focus()};
+const run=i=>{const a=shown[i];if(!a)return;pal.close();a[2]()};
+document.getElementById('fab').addEventListener('click',openPal);
+palq.addEventListener('input',()=>{sel=0;drawPal()});
+palq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shown.length){sel=(sel+(e.key==='ArrowDown'?1:shown.length-1))%shown.length;drawPal()}}else if(e.key==='Enter'){e.preventDefault();run(sel)}});
+pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)run(+li.dataset.i)});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();openPal()}else if(e.key==='/'&&!typing&&!pal.open){e.preventDefault();openPal()}});
+
+}
+</script>
+</body>
+</html>
