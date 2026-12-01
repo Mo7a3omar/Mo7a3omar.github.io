@@ -12,14 +12,14 @@
 /* VOICE occasion: a personal site for recruiters, confident and exact
    IDEA a speech-lab analysis print: the work of someone who turns Arabic voices into signals
    PICTURE a live spectrogram band, full bleed, that reacts to the pointer like an analysis cursor
-   COLOUR near-black ground with one signal accent per theme (green, blue, pink, ember) plus a light paper theme
+   COLOUR near-black ground with one accent per theme (champagne gold, blue, pink, ember) plus a light ivory-and-navy paper theme
    TYPE Space Grotesk 500/700 display + Inter text
    LAYOUT name across the top, spectrogram band beneath with figures in one ruled row; phone stacks name, band, figures */
-:root,[data-skin=signal]{color-scheme:dark;--bg:#050a07;--mist:#0c1611;--line:#1c3024;--ink:#e8f3ec;--soft:#97ac9f;--sig:#2ee88f;--sigink:#5cf0a8;--band:#071b11;--bandink:#e8f3ec;--on:#02130a}
+:root,[data-skin=noir]{color-scheme:dark;--bg:#0b0a08;--mist:#15130f;--line:#2b2720;--ink:#f3eee4;--soft:#aaa295;--sig:#c9a96e;--sigink:#e2c993;--band:#14110c;--bandink:#f3eee4;--on:#140f05}
 [data-skin=midnight]{color-scheme:dark;--bg:#05070f;--mist:#0d1222;--line:#1f2944;--ink:#e6ebff;--soft:#9aa5c8;--sig:#5b8cff;--sigink:#8eafff;--band:#0a1330;--bandink:#e6ebff;--on:#030817}
 [data-skin=aurora]{color-scheme:dark;--bg:#0a0610;--mist:#160e1f;--line:#2e1f3d;--ink:#f4ebf8;--soft:#b6a4c2;--sig:#ff5aa8;--sigink:#ff8cc2;--band:#1d0b24;--bandink:#f4ebf8;--on:#1a0410}
 [data-skin=ember]{color-scheme:dark;--bg:#0c0705;--mist:#1a100b;--line:#35231a;--ink:#f8ede7;--soft:#c2a99c;--sig:#ff7043;--sigink:#ff9a78;--band:#200e07;--bandink:#f8ede7;--on:#1c0700}
-[data-skin=paper]{color-scheme:light;--bg:#ffffff;--mist:#eef7f2;--line:#d5e3dc;--ink:#0b0b10;--soft:#4a5250;--sig:#00a862;--sigink:#007a47;--band:#00a862;--bandink:#03180e;--on:#03180e}
+[data-skin=paper]{color-scheme:light;--bg:#fbfaf7;--mist:#f2efe8;--line:#e0dacd;--ink:#12151c;--soft:#4b505c;--sig:#1f3a5f;--sigink:#1f3a5f;--band:#1f3a5f;--bandink:#f7f3ea;--on:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);transition:background-color .4s,color .4s;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -213,7 +213,7 @@ dialog.pal[open]{animation:pop .25s ease-out}
 @media(max-width:600px){.photo{justify-self:start;max-width:260px}nav.top ul{width:100%}.job{grid-template-columns:minmax(0,1fr);gap:6px}.when b{display:inline;margin-right:8px}.figs div{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}.readout{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
-<script>try{document.documentElement.dataset.skin=localStorage.getItem('mh-skin')||'signal'}catch(e){document.documentElement.dataset.skin='signal'}</script>
+<script>try{document.documentElement.dataset.skin=localStorage.getItem('mh-skin')||'noir'}catch(e){document.documentElement.dataset.skin='noir'}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -475,11 +475,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.fab');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
 
 /* themes */
-const skins=[['signal','Signal','green on black','#2ee88f','#050a07'],['midnight','Midnight','electric blue on navy-black','#5b8cff','#05070f'],['aurora','Aurora','pink on deep plum','#ff5aa8','#0a0610'],['ember','Ember','warm orange on charcoal','#ff7043','#0c0705'],['paper','Paper','light, good for printing','#00a862','#ffffff']];
+const skins=[['noir','Noir','champagne gold on warm black','#c9a96e','#0b0a08'],['midnight','Midnight','electric blue on navy-black','#5b8cff','#05070f'],['aurora','Aurora','pink on deep plum','#ff5aa8','#0a0610'],['ember','Ember','warm orange on charcoal','#ff7043','#0c0705'],['paper','Paper','ivory and navy, good for printing','#1f3a5f','#fbfaf7']];
 const tb=document.getElementById('themebtn'),tp=document.getElementById('tpanel');
 tp.innerHTML=skins.map(([k,n,d,a,bg])=>`<button type="button" role="radio" data-k="${k}" aria-checked="false"><i style="background:linear-gradient(135deg,${bg} 50%,${a} 50%)"></i><span><b class="tn">${n}</b><small>${d}</small></span></button>`).join('');
-const setSkin=k=>{if(!skins.some(x=>x[0]===k))k='signal';root.dataset.skin=k;try{localStorage.setItem('mh-skin',k)}catch(e){}tp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)))};
-setSkin(root.dataset.skin||'signal');
+const setSkin=k=>{if(!skins.some(x=>x[0]===k))k='noir';root.dataset.skin=k;try{localStorage.setItem('mh-skin',k)}catch(e){}tp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)))};
+setSkin(root.dataset.skin||'noir');
 const closeTp=()=>{tp.hidden=true;tb.setAttribute('aria-expanded','false')};
 tb.addEventListener('click',()=>{const opening=tp.hidden;tp.hidden=!opening;tb.setAttribute('aria-expanded',String(opening));if(opening)tp.querySelector('[aria-checked=true]')?.focus()});
 tp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSkin(b.dataset.k);closeTp();tb.focus();toast(b.querySelector('.tn').textContent+' theme')});
@@ -536,7 +536,7 @@ let W=0,H=0,dpr=1,last=0,off=0,mx=-1,raf=0;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const noise=Array.from({length:4096},rnd);
 const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
-const hex=h=>{h=(h||'').trim().replace('#','');if(h.length!==6)return[46,232,143];return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const hex=h=>{h=(h||'').trim().replace('#','');if(h.length!==6)return[201,169,110];return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const energy=x=>{const u=x/68;const syl=Math.max(0,Math.sin(u*Math.PI))**.6;const gap=((Math.floor(x/68)*7)%5===0)?.25:1;return syl*gap};
 const formants=x=>{const u=x*.021;return[.12+.05*Math.sin(u*1.3),.30+.09*Math.sin(u*.9+1),.52+.07*Math.sin(u*1.7+2),.74+.04*Math.sin(u*.6+3)]};
 const draw=ts=>{
