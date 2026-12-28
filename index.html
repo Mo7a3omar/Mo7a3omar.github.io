@@ -275,7 +275,7 @@ dialog.pal[open]{animation:pop .25s ease-out}
     <div><b data-n="93.81" data-d="2" data-s="%">93.81%</b><span>accuracy, Arabic speech disorder detection (FlowencyAI)</span></div>
     <div><b data-n="2584" data-d="0">2,584</b><span>clinical audio clips labelled by hand for a new dataset</span></div>
     <div><b data-n="96.8" data-d="1" data-s="%">96.8%</b><span>skin cancer detection accuracy, published in Neural Computing and Applications</span></div>
-    <div><b>5 roles</b><span>in AI engineering since June 2024</span></div>
+    <div><b>4 roles</b><span>in AI engineering and research since June 2024</span></div>
   </div>
 </section>
 
@@ -295,7 +295,7 @@ dialog.pal[open]{animation:pop .25s ease-out}
       </ul>
     </div>
     <div>
-      <p class="lede">I graduated from the Egypt-Japan University of Science and Technology in 2025 and have been building production AI since my second internship. My graduation project, FlowencyAI, detects five Arabic speech disorders and plans therapy with RAG, because Arabic speakers had almost no digital speech therapy tools.</p>
+      <p class="lede">I graduated from the Egypt-Japan University of Science and Technology in 2025 and have been building AI for companies since 2024. My graduation project, FlowencyAI, detects five Arabic speech disorders and plans therapy with RAG, because Arabic speakers had almost no digital speech therapy tools.</p>
       <p>Most of my work sits where audio meets language models: speech emotion recognition, ASR and TTS pipelines, talking avatars, and retrieval-augmented assistants. I care about taking models past the notebook, which is why my role at Compumacy covered test suites, compliance (HIPAA/FERPA) and deployment on Hugging Face and AWS.</p>
       <p>Outside client work I publish research, taught hands-on AI workshops at the E-JUST AI Club, and represented Palestine at EJUST MUN'22.</p>
     </div>
@@ -388,8 +388,7 @@ const jobs=[
 {t:'AI Researcher',c:'MIND Lab',w:'Medical Informatics and Neural-Dynamics Lab, Cairo',from:'Mar 2026',to:'Present',b:['Co-developing MV-DreamStack, a machine learning framework that predicts dream recall from sleep EEG.','Published a hybrid GAN, CNN and LASSO method for skin cancer detection in Neural Computing and Applications as first author, reaching 96.8% accuracy.','Working with EEG foundation models, stacked ensembles and EEG-to-text alignment on seven public sleep datasets.']},
  {t:'LLM Engineer',c:'Compumacy',w:'Remote, Cairo',from:'Jun 2025',to:'Sep 2025',b:['Engineered the integrated audio pipeline for VisoLearn-2, an enterprise AI learning platform for autism support, enabling real-time speech processing and multimodal learning.','Built test suites and QA frameworks for production, supporting 99.97% platform uptime and clinical-grade reliability.','Led deployment to Hugging Face and AWS with HIPAA/FERPA-compliant security and scalable cloud architecture.']},
  {t:'AI and Data Solutions Engineer',c:'OBM Education',w:'Hybrid, Cairo · joined as AI and Data Science Intern',from:'Jun 2024',to:'Apr 2025',b:["Designed and built the MENA region's first AI-powered career assessment (25 questions).",'Refined the algorithm through data analysis and user research, lifting user satisfaction and engagement by 30%.','Developed LLM chatbot services and AI agents for the Taleb mobile app, personalising learning.','Built and managed a data warehouse for structured and semi-structured data, speeding up retrieval and reporting.','Worked with cross-functional teams to define data requirements and ship machine learning models.']},
- {t:'AI Developer',c:'CodeX Solutions',w:'Hybrid, Cairo',from:'Oct 2024',to:'Feb 2025',b:['Led development of AI projects aligned with startup business goals.','Led cross-functional teams designing and deploying scalable AI solutions.','Evaluated new LLM architectures and MLOps frameworks to keep projects competitive.']},
- {t:'AI Engineering Intern',c:'Electro-PI',w:'Hybrid, Cairo',from:'Aug 2024',to:'Oct 2024',b:['Built reasoning and autonomous systems with LLMs, LangChain and AI agents.','Integrated AI into existing systems through automation, improving user experience.']}
+ {t:'AI Developer',c:'CodeX Solutions',w:'Hybrid, Cairo',from:'Oct 2024',to:'Feb 2025',b:['Led development of AI projects aligned with startup business goals.','Led cross-functional teams designing and deploying scalable AI solutions.','Evaluated new LLM architectures and MLOps frameworks to keep projects competitive.']}
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when"><b>${j.from}</b>to ${j.to}</div><div><h3>${j.t} <span>· ${j.c}</span></h3><div class="where">${j.w}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 
