@@ -212,6 +212,7 @@ dialog.pal[open]{animation:pop .25s ease-out}
 @media(max-width:760px){.hero .wrap,.two,.ask,.contact .wrap{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}}
 @media(max-width:600px){.photo{justify-self:start;max-width:260px}nav.top ul{width:100%}.job{grid-template-columns:minmax(0,1fr);gap:6px}.when b{display:inline;margin-right:8px}.figs div{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--bandink) 30%,transparent)}.readout{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+.mark i{width:44px;height:44px;background:var(--band);border:2px solid var(--sig);overflow:hidden}.mark i svg{display:block;width:100%;height:100%}
 /* talking guide */
 .guide{position:fixed;left:0;top:0;z-index:12;width:84px;height:84px;padding:0;border:0;background:none;cursor:pointer;will-change:transform;touch-action:manipulation}
 .guide .face{display:block;width:100%;height:100%;border-radius:50%;background:var(--band);border:3px solid var(--sig);overflow:hidden;box-shadow:0 14px 30px -12px #000;transition:transform .2s}
@@ -258,7 +259,7 @@ dialog.pal[open]{animation:pop .25s ease-out}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="#top"><i aria-hidden="true">MH</i>Mohamed Hassanain</a>
+    <a class="mark" href="#top"><i aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 124c2-22 18-30 33-32h26c15 2 31 10 33 32z" fill="#f4f1ea"/><path d="M49 78h22v16c-5 8-17 8-22 0z" fill="#a9683f"/><path d="M46 92c6 10 22 10 28 0" fill="none" stroke="#d6d0c4" stroke-width="3"/><ellipse cx="33.500" cy="58" rx="5" ry="7.500" fill="#b57348"/><ellipse cx="86.500" cy="58" rx="5" ry="7.500" fill="#b57348"/><path d="M35 46c0-20 50-20 50 0v16c0 15-13 28-25 28S35 77 35 62z" fill="#c4824f"/><g fill="#17120f"><circle cx="38" cy="38" r="9"/><circle cx="36" cy="47" r="6"/><circle cx="45" cy="27" r="10"/><circle cx="57" cy="22" r="11"/><circle cx="70" cy="23" r="10.500"/><circle cx="80" cy="30" r="9.500"/><circle cx="84" cy="40" r="7.500"/><circle cx="85" cy="48" r="5"/><circle cx="52" cy="33" r="8"/><circle cx="64" cy="32" r="8.500"/><circle cx="74" cy="35" r="7"/><circle cx="44" cy="36" r="7"/></g><g fill="none" stroke="#3a2f29" stroke-width="1.600" stroke-linecap="round"><path d="M42 26c3-4 8-3 8 1M56 18c4-3 9-1 8 3M70 21c4-2 8 1 7 5M36 37c2-4 6-4 7-1M79 36c3-2 6 0 5 4"/></g><path d="M42 49c4-3.500 10-3.500 13-1M65 48c3-2.500 9-2.500 13 1" fill="none" stroke="#17120f" stroke-width="3.600" stroke-linecap="round"/><ellipse cx="49" cy="57" rx="5" ry="3.800" fill="#fff"/><ellipse cx="71" cy="57" rx="5" ry="3.800" fill="#fff"/><circle cx="49.500" cy="57" r="2.900" fill="#2a1a12"/><circle cx="70.500" cy="57" r="2.900" fill="#2a1a12"/><g fill="#c4824f"></g><path d="M58 60c-2 5-4 8-1 9.500 2 1 4 1 6 0 3-1.500 1-4.500-1-9.500" fill="none" stroke="#9c5f38" stroke-width="2" stroke-linecap="round"/><path d="M50 77c6 5 14 5 20 0" fill="none" stroke="#7d3f2b" stroke-width="2.800" stroke-linecap="round"/></svg></i>Mohamed Hassanain</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
